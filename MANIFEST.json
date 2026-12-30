@@ -1,7 +1,7 @@
 {
   "package": "factor-falsification",
   "generated_at_utc": "2026-12-31",
-  "policy": "GitHub-ready sanitized release; includes .github workflow and setup doc",
+  "policy": "GitHub-ready sanitized release; includes trilingual README, .github workflow and setup doc",
   "files": [
     {
       "path": "CITATION.cff",
@@ -39,9 +39,19 @@
       "sha256": "3480d191121839dfd93cdcaff265edf4d2fd2b5c99c267ca3f467405563992cd"
     },
     {
+      "path": "README.ja.md",
+      "bytes": 3897,
+      "sha256": "ac0682c040cd39d6e31afa3721be3d11006d0ac179797f164eae4ad94952e9b1"
+    },
+    {
       "path": "README.md",
-      "bytes": 1179,
-      "sha256": "9f1df2ad359c3460012d0de95d8af6234d569554e94a9d6255bb07bba29fedb0"
+      "bytes": 3433,
+      "sha256": "f3dab37045f39a42569be3ac23279d4176546417ffd806a3261ff6f83b6002bc"
+    },
+    {
+      "path": "README.zh.md",
+      "bytes": 3230,
+      "sha256": "8ee20cce74b88a23e276b0406af549fef4f0d397bb666e0f1558c6a87fa90e34"
     },
     {
       "path": "REDACTION_LOG.json",
@@ -80,8 +90,8 @@
     },
     {
       "path": "verify.py",
-      "bytes": 4208,
-      "sha256": "8ea1b7b4d753430b435a8208f08bd13c4c42ef9594c89af64caeb84ef056de83"
+      "bytes": 4288,
+      "sha256": "b93e3f02e3de3eb5764aac46690b5c935d5eba19d2e47f508a67ef39dcb6301a"
     },
     {
       "path": ".github/workflows/verify.yml",
@@ -129,6 +139,6 @@
       "sha256": "48401678ed7a5bd52a1d9f9b376cb3200fc332d6380d0d9c23dc19514d5bba63"
     }
   ],
-  "total_files": 25,
-  "total_bytes": 169930
+  "total_files": 27,
+  "total_bytes": 179391
 }
