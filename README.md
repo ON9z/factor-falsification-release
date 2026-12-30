@@ -13,8 +13,8 @@ This repository documents a ten-gate validation of 14 A-share cross-sectional fa
 - A separate MC4 61-factor sweep is not a ten-gate verdict: the ledger records 0/61 hard-gate passes but marks it instrument-confounded and not cited (C11), while the sweep itself reports 44 weak/undecided, 6 reverse, 6 unmeasurable, and 5 candidates pending ten gates and a blind holdout. It is not comparable and is not pooled with this matrix.
 
 ## What is inside
-- `validation-standard.md`, `factor-graveyard.md`, `factor_library.py` (28 atomic definitions; 14 enter the matrix), `factor_backtester.py`, `data/reverify_factors.json`, and aggregate rerun JSON.
-- `ERRATA.md` records a historical "~2×" wording correction: the h20 test-t ratio is 1.44× (10.6→7.4); ~2.6× is the full-sample t.
+- `docs/validation-standard.md`, `docs/factor-graveyard.md`, `scripts/factor_library.py` (28 atomic definitions; 14 enter the matrix), `scripts/factor_backtester.py`, `data/reverify_factors.json`, and aggregate rerun JSON.
+- `docs/ERRATA.md` records a historical "~2×" wording correction: the h20 test-t ratio is 1.44× (10.6→7.4); ~2.6× is the full-sample t.
 - Package check: `python -X utf8 verify.py` (Python 3.10+, standard library only) checks the manifest hashes, forbidden file types/paths, and secret/PII patterns. It prints a JSON result (`ok: true`, file count, byte count, errors). It does not recompute retrieval metrics or judge scores; the green badge means the package is intact, not that the science has been independently replicated.
 
 Raw A-share data are not included; the backtester depends on the FinAgent data layer and its schema and does not run standalone. Code is MIT; documentation is CC BY 4.0.

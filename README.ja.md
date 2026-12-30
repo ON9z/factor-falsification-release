@@ -13,8 +13,8 @@
 - 別系統の MC4 61 ファクター調査は 10 ゲートの判定ではありません。台帳には「ハードゲート通過 0/61」とありますが測定系の交絡・不引用（C11）で、調査自体は弱い/未決 44、逆方向 6、測定不能 6、10 ゲートとブラインド holdout 待ちの候補 5 を報告しています。比較も合算もしません。
 
 ## 中身
-- `validation-standard.md`、`factor-graveyard.md`、`factor_library.py`（原子定義 28、うち 14 がマトリクス対象）、`factor_backtester.py`、`data/reverify_factors.json`、再集計 JSON。
-- `ERRATA.md` に過去の「約 2 倍」という表現の訂正があります（h20 test t の比は 1.44 倍、10.6→7.4。約 2.6 倍は full-sample t）。
+- `docs/validation-standard.md`、`docs/factor-graveyard.md`、`scripts/factor_library.py`（原子定義 28、うち 14 がマトリクス対象）、`scripts/factor_backtester.py`、`data/reverify_factors.json`、再集計 JSON。
+- `docs/ERRATA.md` に過去の「約 2 倍」という表現の訂正があります（h20 test t の比は 1.44 倍、10.6→7.4。約 2.6 倍は full-sample t）。
 - パッケージ確認：`python -X utf8 verify.py`（Python 3.10 以上、標準ライブラリのみ）は、manifest のハッシュ、禁止されたファイル種別・パス、認証情報・PII パターンを検査し、JSON（`ok: true`、ファイル数、バイト数、errors）を出力します。検索指標や judge スコアの再計算はしません。緑のバッジはパッケージが壊れていないという意味で、科学的な再現を意味しません。
 
 生の A 株データは含みません。バックテスターは FinAgent のデータ層とスキーマに依存し、単独では動きません。コードは MIT、文書は CC BY 4.0 です。

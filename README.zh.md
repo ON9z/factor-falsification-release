@@ -13,8 +13,8 @@
 - 另一条 MC4 61 因子普查不是十项检验的判决：台账记“硬闸 0/61 通过”，但标为测量工具混淆、不引用（C11）；普查本身报的是 44 个弱/未决、6 个反向、6 个不可测、5 个候选待过十项检验和盲 holdout。两者不可比，也没有合并。
 
 ## 仓库里有什么
-- `validation-standard.md`、`factor-graveyard.md`、`factor_library.py`（28 个原子定义，其中 14 个进入矩阵）、`factor_backtester.py`、`data/reverify_factors.json` 和重跑聚合 JSON。
-- `ERRATA.md` 记录了一处历史写法订正：旧文档写“约 2×”，实际 h20 test t 的比值是 1.44×（10.6→7.4）；约 2.6× 是 full-sample t。
+- `docs/validation-standard.md`、`docs/factor-graveyard.md`、`scripts/factor_library.py`（28 个原子定义，其中 14 个进入矩阵）、`scripts/factor_backtester.py`、`data/reverify_factors.json` 和重跑聚合 JSON。
+- `docs/ERRATA.md` 记录了一处历史写法订正：旧文档写“约 2×”，实际 h20 test t 的比值是 1.44×（10.6→7.4）；约 2.6× 是 full-sample t。
 - 包检查：`python -X utf8 verify.py`（Python 3.10+，只用标准库）检查 manifest 哈希、禁止的文件类型/路径、凭据与 PII 模式，并打印 JSON 结果（`ok: true`、文件数、字节数、errors）。它不重算检索指标或 judge 分数；绿色徽章只表示这个包完整，不代表科学结论已被独立复现。
 
 仓库不含原始 A 股数据；回测器依赖 FinAgent 数据层和它的表结构，不能独立运行。代码 MIT，文档 CC BY 4.0。
