@@ -1,0 +1,134 @@
+{
+  "package": "factor-falsification",
+  "generated_at_utc": "2026-12-31",
+  "policy": "GitHub-ready sanitized release; includes .github workflow and setup doc",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "bytes": 336,
+      "sha256": "347c5c29a71f313619a18ecafcad8e32c21c715d20c6f2b18dbd3784f91491ec"
+    },
+    {
+      "path": "DATA_AVAILABILITY.md",
+      "bytes": 300,
+      "sha256": "85e773d32d032087ac3cccc091937b59b279142f34719f1ff59ffe40a88aaff6"
+    },
+    {
+      "path": "ERRATA.md",
+      "bytes": 603,
+      "sha256": "b386f319ad40a4585976f09f046db430d4e33174ab269a76234677f99e0f1019"
+    },
+    {
+      "path": "EXCLUSIONS.md",
+      "bytes": 182,
+      "sha256": "e8894e4908938329762dd71335496445c9c90f0b0b8b960abdd5a038a3d098be"
+    },
+    {
+      "path": "GITHUB_SETUP.md",
+      "bytes": 556,
+      "sha256": "4cfed6232ec2926180be432cad394c43286f73736628d43e653fe3e993fb118a"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1893,
+      "sha256": "5a924e90f0a56e4aef50531d6c85a7d6b1e059b2cc59b939ca19962550b4dad9"
+    },
+    {
+      "path": "PRIVACY.md",
+      "bytes": 353,
+      "sha256": "3480d191121839dfd93cdcaff265edf4d2fd2b5c99c267ca3f467405563992cd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1179,
+      "sha256": "9f1df2ad359c3460012d0de95d8af6234d569554e94a9d6255bb07bba29fedb0"
+    },
+    {
+      "path": "REDACTION_LOG.json",
+      "bytes": 228,
+      "sha256": "26644d573dab1739a6760b62c7c2de41fd38bb41adb5be34edba00bfde26db85"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 572,
+      "sha256": "63716220d3d824d4056adfd9657f4dd3fe73078f8ab82d143188ca8c14b82b85"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 337,
+      "sha256": "f9985ac714715bd415ba5b58949dc465cda689a5ce10af02c63f564b9b58018d"
+    },
+    {
+      "path": "factor-graveyard.md",
+      "bytes": 5582,
+      "sha256": "50306d8429e44df7d162e0aca81f10e7b848cb2dea9626bc9c2501ff439fce8c"
+    },
+    {
+      "path": "factor_backtester.py",
+      "bytes": 56696,
+      "sha256": "831f20eed174424a4d0afd5bf7d39f63f83a5aef4c3dff0e79f52f8e55979eeb"
+    },
+    {
+      "path": "factor_library.py",
+      "bytes": 32822,
+      "sha256": "0b9670fab8f53841311f45743502d008b73a87aa8523a1a8c18c1879f7af2e77"
+    },
+    {
+      "path": "validation-standard.md",
+      "bytes": 5692,
+      "sha256": "df586c3a8aff9377523224eeb6379e56bfc79ca477383d30470db27f40df51e2"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 4208,
+      "sha256": "8ea1b7b4d753430b435a8208f08bd13c4c42ef9594c89af64caeb84ef056de83"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 252,
+      "sha256": "458c305fb11017ec6dbe3c4539f15073d3729a7fcf7885cc40e64dc9323d1a32"
+    },
+    {
+      "path": "data/analyst_upside_concentration.json",
+      "bytes": 2619,
+      "sha256": "86ee4463695a2e5e5bba82d3e2f0e9353caabeaef422083e768cc5b70b2e2797"
+    },
+    {
+      "path": "data/analyst_upside_retail_executable.json",
+      "bytes": 4310,
+      "sha256": "5e932f54ab27e25d5ab80292efeee0484dfad920c9eaf337ccdec2f1d6da45cd"
+    },
+    {
+      "path": "data/bite_analyst_upside_subset_drift.json",
+      "bytes": 1359,
+      "sha256": "840b468f10e05003d5c9552dbde0f030fc27bf52837b882c19425a8a74920aa0"
+    },
+    {
+      "path": "data/bite_dt_inst_net_membership.json",
+      "bytes": 3763,
+      "sha256": "52e17e0209680ca264ee119c1d582d795c55c8c7ab2412c27e24cd21737e9e4c"
+    },
+    {
+      "path": "data/combined_rerun_20260904.json",
+      "bytes": 6480,
+      "sha256": "9c915b7439ea9bb9d363b3150c63f6a71d67e24fccac3f696ab5329950218c04"
+    },
+    {
+      "path": "data/reverify_factors.json",
+      "bytes": 22260,
+      "sha256": "66fb1b7e541dc6c9c22dcd387960ba93a90e8e21a46cc06794a9169b308d9333"
+    },
+    {
+      "path": "data/validate_seat_structure_result.json",
+      "bytes": 16774,
+      "sha256": "50353c3e14e1f2981bf621a2252f0a7cfe5b54f59ed245aaf49f7b0cc5382915"
+    },
+    {
+      "path": "data/verify_analyst_upside_fix.json",
+      "bytes": 574,
+      "sha256": "48401678ed7a5bd52a1d9f9b376cb3200fc332d6380d0d9c23dc19514d5bba63"
+    }
+  ],
+  "total_files": 25,
+  "total_bytes": 169930
+}

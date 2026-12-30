@@ -1,0 +1,11 @@
+{
+  "package": "factor-falsification",
+  "generated_at_utc": "2026-12-30T16:57:19.093027+00:00",
+  "files": 13,
+  "bytes": 165037,
+  "excluded": 43,
+  "counts": {
+    "finagent_data_path": 2
+  },
+  "files_changed": 1
+}
