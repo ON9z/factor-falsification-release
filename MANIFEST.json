@@ -1,122 +1,122 @@
 {
   "package": "factor-falsification",
-  "generated_at_utc": "2026-12-31",
+  "generated_at_utc": "2027-01-01",
   "policy": "GitHub-ready sanitized release; organized root, trilingual README, .github workflow and setup doc",
   "files": [
     {
-      "path": "CITATION.cff",
-      "bytes": 336,
-      "sha256": "347c5c29a71f313619a18ecafcad8e32c21c715d20c6f2b18dbd3784f91491ec"
+      "path": ".gitattributes",
+      "bytes": 83,
+      "sha256": "9e5a1d0c0e5e749bab1ad59be20306ac75ca75bf9e13c87d2d2ed2aca8d88a70"
     },
     {
-      "path": "GITHUB_SETUP.md",
-      "bytes": 556,
-      "sha256": "4cfed6232ec2926180be432cad394c43286f73736628d43e653fe3e993fb118a"
+      "path": "CITATION.cff",
+      "bytes": 381,
+      "sha256": "3c106d4cf26437ee90a4aabf3eb481d818eb89fec733d1391b74fea966660a56"
     },
     {
       "path": "LICENSE",
-      "bytes": 1893,
-      "sha256": "5a924e90f0a56e4aef50531d6c85a7d6b1e059b2cc59b939ca19962550b4dad9"
+      "bytes": 1854,
+      "sha256": "cfb6325cc3a60fd4e8ca1f20ae2b6089efc6f9688316024652a80d5903faaf2f"
     },
     {
       "path": "README.ja.md",
-      "bytes": 3928,
-      "sha256": "238e21989d678ba074e28aee9abb002e3d6c16a2b814c88e2244f3357e6949d6"
+      "bytes": 21531,
+      "sha256": "9b58f4fd11c43c6ffe7b5adab65b0636b009cea53fee89dcee904015e0d84581"
     },
     {
       "path": "README.md",
-      "bytes": 3464,
-      "sha256": "8eba6468d66dfafed33de0f27b5b1709d2fb062c99cdcbf40d244dbe7240674b"
+      "bytes": 18232,
+      "sha256": "7766d968bebbb79de090ec998bdbeee272ee8070907f115dafd00f6cc82cee93"
     },
     {
       "path": "README.zh.md",
-      "bytes": 3261,
-      "sha256": "46b907ce5642e957fe0a6efccdce9e2db4ca160f05e785b69d31085e1377f5ff"
+      "bytes": 17490,
+      "sha256": "b09251b1a07519dae55d1b34e14b2d9bbf5f2bfe269af0e3fe92701355b67a4b"
     },
     {
       "path": "verify.py",
-      "bytes": 4288,
-      "sha256": "b93e3f02e3de3eb5764aac46690b5c935d5eba19d2e47f508a67ef39dcb6301a"
+      "bytes": 4229,
+      "sha256": "2d92fb860c5fc3cc67248dfeb425b89d7bbdb7402bd86dc431735dcb800bdb64"
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 252,
-      "sha256": "458c305fb11017ec6dbe3c4539f15073d3729a7fcf7885cc40e64dc9323d1a32"
+      "bytes": 241,
+      "sha256": "58d61ec3176a28dc6145d179ded7a2e0f36e619abafa32730de94b48ffe80062"
     },
     {
       "path": "data/analyst_upside_concentration.json",
-      "bytes": 2619,
-      "sha256": "86ee4463695a2e5e5bba82d3e2f0e9353caabeaef422083e768cc5b70b2e2797"
+      "bytes": 2473,
+      "sha256": "1304ac3bcee1dad0064b36b3388002106ff3414ca068508be3b8da44680c34f3"
     },
     {
       "path": "data/analyst_upside_retail_executable.json",
-      "bytes": 4310,
-      "sha256": "5e932f54ab27e25d5ab80292efeee0484dfad920c9eaf337ccdec2f1d6da45cd"
+      "bytes": 4099,
+      "sha256": "57ba34edb96a4e4dfae61ee47d5342abce0db84ad4800095ff15ed1bb2f43e2c"
     },
     {
       "path": "data/bite_analyst_upside_subset_drift.json",
-      "bytes": 1359,
-      "sha256": "840b468f10e05003d5c9552dbde0f030fc27bf52837b882c19425a8a74920aa0"
+      "bytes": 1283,
+      "sha256": "8008a25c0b9e07ad4da3fb502cba6b77808ab6429e3512e595289ea76fbeeca1"
     },
     {
       "path": "data/bite_dt_inst_net_membership.json",
-      "bytes": 3763,
-      "sha256": "52e17e0209680ca264ee119c1d582d795c55c8c7ab2412c27e24cd21737e9e4c"
+      "bytes": 3618,
+      "sha256": "bb004cb19bd871b19e01b5abb15b96fd5f23199afce903cfcef766c4e592c6c8"
     },
     {
       "path": "data/combined_rerun_20260904.json",
-      "bytes": 6480,
-      "sha256": "9c915b7439ea9bb9d363b3150c63f6a71d67e24fccac3f696ab5329950218c04"
+      "bytes": 6169,
+      "sha256": "dca54afd4357ca8d62dcd1aa6b2bea4c65e832e350fa95eebaac279b08f7b798"
     },
     {
       "path": "data/reverify_factors.json",
-      "bytes": 22260,
-      "sha256": "66fb1b7e541dc6c9c22dcd387960ba93a90e8e21a46cc06794a9169b308d9333"
+      "bytes": 21455,
+      "sha256": "d29e038dce02573d1c4189484f2d757cefab1c0528d645356e2b173ab3fd5ccc"
     },
     {
       "path": "data/validate_seat_structure_result.json",
-      "bytes": 16774,
-      "sha256": "50353c3e14e1f2981bf621a2252f0a7cfe5b54f59ed245aaf49f7b0cc5382915"
+      "bytes": 16247,
+      "sha256": "fc5bd0276d3794bde1a246b0d03ea9e3ba908fcb64eeb4a34b1db4b1b903b077"
     },
     {
       "path": "data/verify_analyst_upside_fix.json",
-      "bytes": 574,
-      "sha256": "48401678ed7a5bd52a1d9f9b376cb3200fc332d6380d0d9c23dc19514d5bba63"
+      "bytes": 546,
+      "sha256": "9fea8af571a612b81148649484e0b3fc1ed51bab6cc0c179a909e0b36c23fac5"
     },
     {
       "path": "docs/DATA_AVAILABILITY.md",
-      "bytes": 300,
-      "sha256": "85e773d32d032087ac3cccc091937b59b279142f34719f1ff59ffe40a88aaff6"
+      "bytes": 375,
+      "sha256": "c9eb6825d2bb717054b5385a66b1461876a631cb516d62f0fceb575338722be1"
     },
     {
       "path": "docs/ERRATA.md",
-      "bytes": 603,
-      "sha256": "b386f319ad40a4585976f09f046db430d4e33174ab269a76234677f99e0f1019"
+      "bytes": 599,
+      "sha256": "0e08d2b970a9a4df727b35afa7f5b1ed4a1ec160de8f1246508414a46080e9ef"
     },
     {
       "path": "docs/EXCLUSIONS.md",
-      "bytes": 182,
-      "sha256": "e8894e4908938329762dd71335496445c9c90f0b0b8b960abdd5a038a3d098be"
+      "bytes": 179,
+      "sha256": "e9e2202fb2bd7b70c6ca2eb783c3eba7d7b0a2b286b865f66eddeced9683fed1"
     },
     {
       "path": "docs/PRIVACY.md",
-      "bytes": 353,
-      "sha256": "3480d191121839dfd93cdcaff265edf4d2fd2b5c99c267ca3f467405563992cd"
+      "bytes": 350,
+      "sha256": "467b33c87a333e59de725c897e63bcf9e823937a3377cc580e62ebd4e66710ea"
     },
     {
       "path": "docs/REDACTION_LOG.json",
-      "bytes": 228,
-      "sha256": "26644d573dab1739a6760b62c7c2de41fd38bb41adb5be34edba00bfde26db85"
+      "bytes": 218,
+      "sha256": "3d8e713aea651fddd3f209d07be439ebd8f8300c47e2ee49ab9fbba477540227"
     },
     {
       "path": "docs/SECURITY.md",
-      "bytes": 572,
-      "sha256": "63716220d3d824d4056adfd9657f4dd3fe73078f8ab82d143188ca8c14b82b85"
+      "bytes": 469,
+      "sha256": "c62449b7447ff9f253690a1b741ede0aa50d382b6d7477615a15ac713e8e9f4d"
     },
     {
       "path": "docs/THIRD_PARTY.md",
-      "bytes": 337,
-      "sha256": "f9985ac714715bd415ba5b58949dc465cda689a5ce10af02c63f564b9b58018d"
+      "bytes": 261,
+      "sha256": "4f8c56b826e796150fddb9aafd14341ea11c8e01c12dfbb99292595ecede8e21"
     },
     {
       "path": "docs/factor-graveyard.md",
@@ -125,8 +125,8 @@
     },
     {
       "path": "docs/validation-standard.md",
-      "bytes": 5692,
-      "sha256": "df586c3a8aff9377523224eeb6379e56bfc79ca477383d30470db27f40df51e2"
+      "bytes": 5733,
+      "sha256": "6811478b271960c0d8ee1288c3c426c38a54a98cf058716ab3cc78672b88c820"
     },
     {
       "path": "scripts/factor_backtester.py",
@@ -140,5 +140,5 @@
     }
   ],
   "total_files": 27,
-  "total_bytes": 179484
+  "total_bytes": 223215
 }

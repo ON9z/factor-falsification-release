@@ -56,8 +56,8 @@ cost_i = BASE_COST + ILLIQ_COST × median_amount_day / amount_i  (封顶 COST_CA
 - `COST_CAP = 0.0075`（极端微盘封顶 0.75%）
 
 > 关键教训：成本模型**高估 2×** 会让「净显著」变成「净不显著」。09-05 修正了
-> `BASE/ILLIQ/CAP` 的算术错误（注释写 0.10% 但常量是 0.2%），重跑后 `size` 从 h5/h10 净正
-> 掉到只有 h20 净正。
+> `BASE/ILLIQ/CAP` 的算术错误（注释写 0.10% 但常量是 0.2%），重跑后 `size` 在 h=10 与 h=20 净正
+> （h=5 净额为负；见 `data/reverify_factors.json`）。
 
 ### 2. Deflated Sharpe Ratio（Bailey & López de Prado 2014）
 
