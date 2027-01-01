@@ -4,16 +4,18 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-Lifecycle: research release v0.2.3 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.4 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
 > What happens when you actually apply a pre-specified ten-gate standard to a factor library? Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving 0 of 39 evaluable cells.
 
 This repository publishes the protocol, the factor definitions, the backtester source, and the aggregate verdicts behind that negative result. Raw A-share data are not included.
 
 Who this is for: researchers and practitioners who want a worked record of pre-specified factor validation; 0 survivors is the intended result of a falsification protocol, and the value is the protocol and the audit trail. Not a source of tradable signals.
+
+![Factor Falsification funnel overview](assets/overview.svg)
 
 ## TL;DR
 
@@ -96,7 +98,7 @@ Dynamic friction model (`scripts/factor_backtester.py`): `cost = BASE_COST + ILL
 | `docs/ERRATA.md` | Correction of the historical "~2×" wording (h20 test-t ratio 1.44×; full-sample t ~2.6×) | want the corrected numbers |
 | `scripts/factor_library.py` | 28 atomic factor definitions and data availability dates (the 14 factors used in the matrix are listed in `data/reverify_factors.json` and `docs/factor-graveyard.md`) | want the formulas |
 | `scripts/factor_backtester.py` | Ten-gate backtester (`_verdict`), dynamic cost, DSR, trial counter | want the implementation |
-| `data/` (8 JSON files) | Aggregate verdicts only: `reverify_factors.json` (42 cells), `combined_rerun_20260904.json` (analyst_upside bug/regime/membership/ranking), retail and concentration files | want to re-derive the tables |
+| `data/` (9 JSON files) | Aggregate verdicts only: `reverify_factors.json` (42 cells), `combined_rerun_20260904.json` (analyst_upside bug/regime/membership/ranking), retail and concentration files | want to re-derive the tables |
 | `verify.py`, `MANIFEST.json` | Stdlib-only package integrity check and per-file SHA-256 manifest | want a one-command check |
 | `docs/` (other) | `DATA_AVAILABILITY.md`, `EXCLUSIONS.md`, `PRIVACY.md`, `SECURITY.md`, `THIRD_PARTY.md`, `REDACTION_LOG.json` | want provenance and exclusions |
 
@@ -116,8 +118,8 @@ Expected output:
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 29,
-  "bytes": 248154,
+  "files": 31,
+  "bytes": 252985,
   "errors": [],
   "error_count": 0
 }
@@ -140,6 +142,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | Re-derive the 36/3/3 counts and inspect every aggregate verdict | Recompute the matrix without licensed A-share data (raw data excluded; vendor-license, copyright, size, privacy) |
 | Read the collapse record of the three PASS cells | Re-run the DSR or trial-log accounting beyond the shipped aggregate fields |
 | Run `verify.py` to confirm package integrity | Treat `verify.py` passing as an independent replication |
+
+The three ten-gate PASS cells and the post-protocol grounds on which each fails are also recorded machine-readably in `data/post_protocol_checks.json` (3 PASS cells, 0 survivors).
 
 ## Scope and limitations
 
@@ -216,7 +220,7 @@ No. They are different protocols, different samples, and different denominators 
 <details>
 <summary><b>What is the ~2× wording in the graveyard file?</b></summary>
 
-A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44× (10.598 → 7.371); the ~2.6× ratio is the full-sample t (18.629 → 7.083). The historical text is left unchanged; use the ERRATA values. The older 2026-09-05 snapshot where that wording appears is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification).
+A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44× (10.598 → 7.371); the ~2.6× ratio is the full-sample t (18.629 → 7.083). The historical text is left unchanged; use the ERRATA values. The older 2026-09-05 snapshot where that wording appears is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification-legacy).
 </details>
 
 ## Citation
@@ -226,7 +230,7 @@ A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44�
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -249,4 +253,4 @@ These four repositories are independent releases from one research programme. Co
 | Factor Falsification (this repo) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
 
-The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).
+The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification-legacy) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).

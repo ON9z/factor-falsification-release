@@ -4,16 +4,18 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-生命周期： 研究发布 v0.2.3（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.4（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
 > 认真执行一套预先定好的十道闸门，会发生什么？ 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 0 个。
 
 这个仓库公开这次负结果背后的协议、因子定义、回测器源码和聚合判决。原始 A 股数据不在其中。
 
 适合谁：想看一份完整的预设因子验证记录的研究者与从业者；对证伪协议来说，存活 0 个正是预期结果，价值在协议与审计记录本身。它不是可交易信号的来源。
+
+![Factor Falsification 漏斗总览](assets/overview.svg)
 
 ## 先看结论
 
@@ -96,7 +98,7 @@
 | `docs/ERRATA.md` | 历史“约 2 倍”措辞的订正（h20 test t 之比 1.44 倍；full-sample t 约 2.6 倍） | 想确认订正后数字的人 |
 | `scripts/factor_library.py` | 28 个原子因子定义与数据起始日期（进入矩阵的 14 因子见 `data/reverify_factors.json` 与 `docs/factor-graveyard.md`） | 想看公式的人 |
 | `scripts/factor_backtester.py` | 十道闸门回测器（`_verdict`）、动态成本、DSR、试验计数器 | 想看实现的人 |
-| `data/`（8 个 JSON） | 只有聚合判决：`reverify_factors.json`（42 单元）、`combined_rerun_20260904.json`（analyst_upside 的 bug/时期/成员/排序）、散户可执行与集中度文件 | 想复算表格的人 |
+| `data/`（9 个 JSON） | 只有聚合判决：`reverify_factors.json`（42 单元）、`combined_rerun_20260904.json`（analyst_upside 的 bug/时期/成员/排序）、散户可执行与集中度文件 | 想复算表格的人 |
 | `verify.py`、`MANIFEST.json` | 只用标准库的包检查、逐文件 SHA-256 清单 | 想一条命令自检的人 |
 | `docs/`（其余） | `DATA_AVAILABILITY.md`、`EXCLUSIONS.md`、`PRIVACY.md`、`SECURITY.md`、`THIRD_PARTY.md`、`REDACTION_LOG.json` | 想看数据可用性与排除项的人 |
 
@@ -116,8 +118,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 29,
-  "bytes": 248154,
+  "files": 31,
+  "bytes": 252985,
   "errors": [],
   "error_count": 0
 }
@@ -140,6 +142,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | 复算 36/3/3 的计数、查看全部聚合判决 | 没有授权 A 股数据就重算矩阵（原始数据已排除：供应商许可、版权、体量、隐私） |
 | 阅读三个 PASS 单元的落败记录 | 在仓库现有聚合字段之外重跑 DSR 或试验计数 |
 | 运行 `verify.py` 确认包完整性 | 把 `verify.py` 通过当作独立复现 |
+
+三个通过十道闸门的单元及各自事后核查的落败依据，也以机读形式记录在 `data/post_protocol_checks.json`（3 个 PASS 单元，存活 0 个）。
 
 ## 范围与局限
 
@@ -216,7 +220,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 <details>
 <summary><b>factor-graveyard 里的“约 2 倍”怎么理解？</b></summary>
 
-那是历史写法。`docs/ERRATA.md` 已订正：h20 test t 之比是 1.44 倍（10.598 → 7.371）；约 2.6 倍是 full-sample t（18.629 → 7.083）。历史文本保留不改，引用时用 ERRATA 里的数值。出现该历史措辞的 2026-09-05 旧快照归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)。
+那是历史写法。`docs/ERRATA.md` 已订正：h20 test t 之比是 1.44 倍（10.598 → 7.371）；约 2.6 倍是 full-sample t（18.629 → 7.083）。历史文本保留不改，引用时用 ERRATA 里的数值。出现该历史措辞的 2026-09-05 旧快照归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification-legacy)。
 </details>
 
 ## 引用
@@ -226,7 +230,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -249,4 +253,4 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | Factor Falsification（本仓库） | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
 
-`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。
+`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification-legacy)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。

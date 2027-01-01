@@ -4,16 +4,18 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.3-blue)
+![Release](https://img.shields.io/badge/release-v0.2.4-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-ライフサイクル： 研究リリース v0.2.3（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
+ライフサイクル： 研究リリース v0.2.4（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
 
 > あらかじめ決めた 10 ゲートの基準を実際に適用すると、何が起きるか。 A 株のクロスセクションファクター 14 個を 3 つの保有期間（5・10・20 営業日）で検証すると、事前指定の「ファクター×期間」セルは 42 個になります。評価可能なのは 39 セル。そのうち 3 セルが 10 ゲートを初回通過しますが、その後の検査ですべて落ち、評価可能 39 セルの最終生存は 0 です。
 
 このリポジトリは、その負の結果を支えるプロトコル、ファクター定義、バックテスターのソース、集計判定を公開しています。生の A 株データは含まれません。
 
 対象読者：事前指定したファクター検証の実施記録を読みたい研究者・実務者。反証プロトコルでは生存 0 が想定された結果であり、価値はプロトコルと監査記録にあります。売買シグナルの供給源ではありません。
+
+![Factor Falsification ファネルの概要](assets/overview.svg)
 
 ## 要点
 
@@ -96,7 +98,7 @@
 | `docs/ERRATA.md` | 過去の「約 2 倍」表現の訂正（h20 test t の比 1.44 倍、full-sample t 約 2.6 倍） | 訂正後の数値を確認したい人 |
 | `scripts/factor_library.py` | 原子ファクター定義 28 とデータ開始日（行列に入る 14 ファクターは `data/reverify_factors.json` と `docs/factor-graveyard.md` に記載） | 数式を見たい人 |
 | `scripts/factor_backtester.py` | 10 ゲートのバックテスター（`_verdict`）、動的コスト、DSR、試行カウンター | 実装を見たい人 |
-| `data/`（JSON 8 本） | 集計判定のみ：`reverify_factors.json`（42 セル）、`combined_rerun_20260904.json`（analyst_upside のバグ・期間・メンバー・ランキング）、個人投資家での実行可能性・集中度のファイル | 表を再計算したい人 |
+| `data/`（JSON 9 本） | 集計判定のみ：`reverify_factors.json`（42 セル）、`combined_rerun_20260904.json`（analyst_upside のバグ・期間・メンバー・ランキング）、個人投資家での実行可能性・集中度のファイル | 表を再計算したい人 |
 | `verify.py`、`MANIFEST.json` | 標準ライブラリのみのパッケージ検査、ファイル別 SHA-256 一覧 | 1 コマンドで確認したい人 |
 | `docs/`（その他） | `DATA_AVAILABILITY.md`、`EXCLUSIONS.md`、`PRIVACY.md`、`SECURITY.md`、`THIRD_PARTY.md`、`REDACTION_LOG.json` | データの入手可否と除外項を見たい人 |
 
@@ -116,8 +118,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 29,
-  "bytes": 248154,
+  "files": 31,
+  "bytes": 252985,
   "errors": [],
   "error_count": 0
 }
@@ -140,6 +142,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | 36/3/3 の内訳を再計算し、全集計判定を読む | ライセンス済み A 株データなしで行列を再計算する（生データは提供元ライセンス・著作権・サイズ・プライバシーの理由で除外） |
 | PASS 3 セルの崩壊記録を読む | 同梱の集計フィールドを超えて DSR や試行ログを再実行する |
 | `verify.py` でパッケージの整合性を確認する | `verify.py` の合格を独立な再現とみなす |
+
+10 ゲートを通過した 3 セルと、事後検査でそれぞれが落ちる根拠は `data/post_protocol_checks.json` にも機械可読で記録しています（PASS 3 セル、生存 0）。
 
 ## 範囲と限界
 
@@ -216,7 +220,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 <details>
 <summary><b>factor-graveyard の「約 2 倍」はどう読めばいい？</b></summary>
 
-過去の表現です。`docs/ERRATA.md` が訂正しています：h20 test t の比は 1.44 倍（10.598 → 7.371）、約 2.6 倍は full-sample t（18.629 → 7.083）。歴史的な文章はそのまま残しているので、引用には ERRATA の値を使ってください。この歴史的表現を含む 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブされています。
+過去の表現です。`docs/ERRATA.md` が訂正しています：h20 test t の比は 1.44 倍（10.598 → 7.371）、約 2.6 倍は full-sample t（18.629 → 7.083）。歴史的な文章はそのまま残しているので、引用には ERRATA の値を使ってください。この歴史的表現を含む 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification-legacy)にアーカイブされています。
 </details>
 
 ## 引用
@@ -226,7 +230,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.3},
+  version = {0.2.4},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -249,4 +253,4 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | Factor Falsification（本リポジトリ） | A 株ファクター 42 事前指定セルの 10 ゲート検証：生存 0 | ファクター研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI ファクター探索：5 ファクターのプール、alpha は主張しない | ファクター研究 |
 
-`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。
+`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification-legacy)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。

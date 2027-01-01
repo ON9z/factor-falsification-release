@@ -1,0 +1,49 @@
+{
+  "schema": "post_protocol_checks/v1",
+  "sources": [
+    "docs/factor-graveyard.md",
+    "data/combined_rerun_20260904.json",
+    "data/analyst_upside_retail_executable.json",
+    "data/reverify_factors.json"
+  ],
+  "ten_gate_pass_cells": 3,
+  "survivors_after_post_protocol_checks": 0,
+  "cells": [
+    {
+      "factor": "size",
+      "direction": "low",
+      "horizon": 10,
+      "verdict": "PASS",
+      "survives": false,
+      "reasons": [
+        "size beta, not alpha: after delisting/survivorship correction the excess turns negative"
+      ],
+      "source": "docs/factor-graveyard.md (section A, table of the 3 PASS cells)"
+    },
+    {
+      "factor": "size",
+      "direction": "low",
+      "horizon": 20,
+      "verdict": "PASS",
+      "survives": false,
+      "reasons": [
+        "size beta, not alpha: after delisting/survivorship correction the excess turns negative"
+      ],
+      "source": "docs/factor-graveyard.md (section A, table of the 3 PASS cells)"
+    },
+    {
+      "factor": "analyst_upside",
+      "direction": "high",
+      "horizon": 20,
+      "verdict": "PASS",
+      "survives": false,
+      "reasons": [
+        "adjustment bug inflated test t: h20 test_t 10.598 before the fix vs 7.371 after (1.44x); still passes the gates after the fix",
+        "excess concentrated in the 2016-2017 small-cap momentum period (by_year_top_excess: 2016 +12.1%, 2017 +22.9%; negative from 2021)",
+        "membership vs ranking divergence: full_membership excess -0.83% vs full_ranking +3.6%",
+        "not executable for retail: target prices cover about 27% of stocks; retail-constrained test_net_retail t=0.62"
+      ],
+      "source": "docs/factor-graveyard.md (analyst_upside collapse record); data/combined_rerun_20260904.json; data/analyst_upside_retail_executable.json"
+    }
+  ]
+}

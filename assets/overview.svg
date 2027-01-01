@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" role="img" aria-label="Factor Falsification funnel: 42 prespecified cells, 39 evaluable, 3 pass the ten gates, 0 survive post-protocol checks">
+  <title>Factor Falsification: 42 → 39 → 3 → 0</title>
+  <rect width="720" height="230" fill="#ffffff"/>
+  <text x="24" y="34" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#111111">Factor Falsification — 42 cells, zero survivors</text>
+  <text x="24" y="54" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">Source: data/reverify_factors.json and data/post_protocol_checks.json (14 factors × 3 horizons)</text>
+
+  <text x="24" y="86" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222222">Prespecified cells</text>
+  <rect x="180" y="74" width="420" height="16" rx="2" fill="#4a6fa5"/>
+  <text x="612" y="87" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111111">42</text>
+
+  <text x="24" y="112" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222222">Evaluable</text>
+  <rect x="180" y="100" width="390" height="16" rx="2" fill="#3d8a7a"/>
+  <text x="582" y="113" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111111">39</text>
+
+  <text x="24" y="138" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222222">Pass ten-gate screen</text>
+  <rect x="180" y="126" width="30" height="16" rx="2" fill="#b26a00"/>
+  <text x="222" y="139" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111111">3</text>
+
+  <text x="24" y="164" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#222222">Survive post-protocol checks</text>
+  <rect x="180" y="152" width="2" height="16" fill="#a33a3a"/>
+  <text x="194" y="165" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#111111">0</text>
+
+  <line x1="24" y1="190" x2="696" y2="190" stroke="#dddddd"/>
+  <text x="24" y="212" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#444444">3 no-sample cells (analyst_rating); 36 FAIL. The 3 apparent survivors: size h10/h20 (small-cap beta) and analyst_upside h20 (four grounds).</text>
+</svg>

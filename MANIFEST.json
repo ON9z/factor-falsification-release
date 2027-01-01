@@ -11,7 +11,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 381,
-      "sha256": "036d00234c77deb9845c3458195a7b8738e28dfe77185e98aa7a09cfc3333317"
+      "sha256": "be6a66ed259caeacdecc666eb1525fcc9e2c55a1de66070c9240c48eabdf3c24"
     },
     {
       "path": "LICENSE",
@@ -30,18 +30,18 @@
     },
     {
       "path": "README.ja.md",
-      "bytes": 23830,
-      "sha256": "168891611a66dc73a38be8384251f9f570bdc6ac489b7ca8d03044b2f37e4d15"
+      "bytes": 24113,
+      "sha256": "b456540878d941303dfa1bd129f1cac7aeb8ce79edb2c2c5fb5c205c56923dbd"
     },
     {
       "path": "README.md",
-      "bytes": 20107,
-      "sha256": "6dc24303e7cc0491b40da8d261c7036c14bdac4500cd5337b8fcd790df3b7def"
+      "bytes": 20364,
+      "sha256": "f260b52a18d43aea4c213a491c23706338e586400071fb03c7518e7903f2c625"
     },
     {
       "path": "README.zh.md",
-      "bytes": 19173,
-      "sha256": "14474608fd262066f7a81658dc3c1a44f50ee155ab0450c18a9f58ca86c27676"
+      "bytes": 19421,
+      "sha256": "cc5f79ccc68b0480ae98202eb560b1bd78d5a467785b5f8c19e1621feee4d272"
     },
     {
       "path": "verify.py",
@@ -52,6 +52,11 @@
       "path": ".github/workflows/verify.yml",
       "bytes": 241,
       "sha256": "58d61ec3176a28dc6145d179ded7a2e0f36e619abafa32730de94b48ffe80062"
+    },
+    {
+      "path": "assets/overview.svg",
+      "bytes": 2221,
+      "sha256": "9329009e8b998eae0b81aec675331c4030464628ffd415163972e88c8117cee8"
     },
     {
       "path": "data/analyst_upside_concentration.json",
@@ -79,6 +84,11 @@
       "sha256": "dca54afd4357ca8d62dcd1aa6b2bea4c65e832e350fa95eebaac279b08f7b798"
     },
     {
+      "path": "data/post_protocol_checks.json",
+      "bytes": 1815,
+      "sha256": "f5fe19ad0a108b911478505c0d90168c5b050df9d0525e3546080604e0e1442c"
+    },
+    {
       "path": "data/reverify_factors.json",
       "bytes": 21455,
       "sha256": "d29e038dce02573d1c4189484f2d757cefab1c0528d645356e2b173ab3fd5ccc"
@@ -100,8 +110,8 @@
     },
     {
       "path": "docs/ERRATA.md",
-      "bytes": 830,
-      "sha256": "2f0cdff31e6b0d7a145d2eb8aaf209e01e1f4f1e67fa4334f78ef0332ce1730a"
+      "bytes": 837,
+      "sha256": "bd4f125f255468478d1ad0eb1a7961fde4f7ffab2ad1cb652b725738fc4202ab"
     },
     {
       "path": "docs/EXCLUSIONS.md",
@@ -149,6 +159,6 @@
       "sha256": "0b9670fab8f53841311f45743502d008b73a87aa8523a1a8c18c1879f7af2e77"
     }
   ],
-  "total_files": 29,
-  "total_bytes": 248154
+  "total_files": 31,
+  "total_bytes": 252985
 }
