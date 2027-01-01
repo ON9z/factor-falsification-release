@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.4-blue)
+![Release](https://img.shields.io/badge/release-v0.2.5-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-ライフサイクル： 研究リリース v0.2.4（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
+ライフサイクル： 研究リリース v0.2.5（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
 
 > あらかじめ決めた 10 ゲートの基準を実際に適用すると、何が起きるか。 A 株のクロスセクションファクター 14 個を 3 つの保有期間（5・10・20 営業日）で検証すると、事前指定の「ファクター×期間」セルは 42 個になります。評価可能なのは 39 セル。そのうち 3 セルが 10 ゲートを初回通過しますが、その後の検査ですべて落ち、評価可能 39 セルの最終生存は 0 です。
 
@@ -118,8 +118,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 31,
-  "bytes": 252985,
+  "files": 32,
+  "bytes": 254959,
   "errors": [],
   "error_count": 0
 }
@@ -230,7 +230,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.4},
+  version = {0.2.5},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }

@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.4-blue)
+![Release](https://img.shields.io/badge/release-v0.2.5-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-生命周期： 研究发布 v0.2.4（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.5（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
 > 认真执行一套预先定好的十道闸门，会发生什么？ 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 0 个。
 
@@ -118,8 +118,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 31,
-  "bytes": 252985,
+  "files": 32,
+  "bytes": 254959,
   "errors": [],
   "error_count": 0
 }
@@ -230,7 +230,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.4},
+  version = {0.2.5},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
