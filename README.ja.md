@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-**ライフサイクル：** 研究リリース v0.2.0（2026-12-31）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
+**ライフサイクル：** 研究リリース v0.2.1（2027-01-01、日付は UTC+8）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
 
 > **あらかじめ決めた 10 ゲートの基準を実際に適用すると、何が起きるか。** A 株のクロスセクションファクター 14 個を 3 つの保有期間（5・10・20 営業日）で検証すると、事前指定の「ファクター×期間」セルは 42 個になります。評価可能なのは 39 セル。そのうち 3 セルが 10 ゲートを初回通過しますが、その後の検査ですべて落ち、評価可能 39 セルの最終生存は **0** です。
 
@@ -115,7 +115,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 229050,
+  "bytes": 229167,
   "errors": [],
   "error_count": 0
 }
@@ -163,7 +163,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | MC4 調査 | 別系統の 61 ファクター予備スクリーニング（C11、測定系交絡、不引用）。10 ゲート行列ではない |
 | PASS（ゲートラベル） | 10 ゲートすべてを通過したセル。その後の検査でなお却下され得る |
 | beta / alpha | β は共通のエクスポージャー（市場や size など）で説明されるリターン、α はそれを超えるリターン。生のリターンが正でも α が有意でないセルは生存とみなさない |
-| 事前登録（prespecified） | 結果を見る前にプロトコルで固定したもの（ここでは 42 セル = 7 シグナル × 6 期間）。後から選んだものは探索的と明記 |
+| 事前登録（prespecified） | 結果を見る前にプロトコルで固定したもの（ここでは 42 セル = 14 ファクター × 3 期間）。後から選んだものは探索的と明記 |
 | 上場廃止 / 生存者バイアス補正 | サンプルから外れる銘柄（上場廃止）のリターンを調整し、現在上場している生存者のみを数えないようにする。プロトコルはリターン系列にこの補正を適用 |
 | 測定系交絡（instrument-confounded） | 結果が測定方法と切り離せない（ファクターではなく測定系・手法による可能性がある）もの。印を付けて証拠として引用しない |
 
@@ -224,7 +224,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }

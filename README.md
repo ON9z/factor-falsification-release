@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-**Lifecycle:** research release v0.2.0 (2026-12-31) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+**Lifecycle:** research release v0.2.1 (2027-01-01; dates in UTC+8) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
 
 > **What happens when you actually apply a pre-specified ten-gate standard to a factor library?** Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving **0 of 39 evaluable cells**.
 
@@ -115,7 +115,7 @@ Expected output:
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 229050,
+  "bytes": 229167,
   "errors": [],
   "error_count": 0
 }
@@ -163,8 +163,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | MC4 sweep | A separate 61-factor pre-screen (C11, instrument-confounded, not cited); not the ten-gate matrix |
 | PASS (gate label) | A cell that passed all ten gates; post-protocol checks can still reject it |
 | beta / alpha | Beta is return explained by a common exposure (e.g. market or size); alpha is return beyond that exposure. A cell with positive raw return but no significant alpha is not a survivor |
-| Prespecified | Fixed in the protocol before any result was seen (here: 42 cells = 7 signals × 6 horizons); anything chosen after looking is labelled exploratory |
-| Delisting / survivorship correction | Adjusting returns for stocks that leave the sample (delisting) so that only currently listed survivors are not counted; the protocol applies it to the return series |
+| Prespecified | Fixed in the protocol before any result was seen (here: 42 cells = 14 factors × 3 horizons); anything chosen after looking is labelled exploratory |
+| Delisting / survivorship correction | Adjusting returns for stocks that leave the sample (delisting) so that currently listed survivors are not the only ones counted; the protocol applies it to the return series |
 | Instrument-confounded | A result that cannot be separated from how it was measured (the instrument/method, not the factor, may explain it); flagged and not cited as evidence |
 
 ## FAQ
@@ -224,7 +224,7 @@ A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44�
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }

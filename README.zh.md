@@ -4,10 +4,10 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.0-blue)
+![Release](https://img.shields.io/badge/release-v0.2.1-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-**生命周期：** 研究发布 v0.2.0（2026-12-31）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+**生命周期：** 研究发布 v0.2.1（2027-01-01；日期口径 UTC+8）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
 
 > **认真执行一套预先定好的十道闸门，会发生什么？** 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 **0 个**。
 
@@ -115,7 +115,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 229050,
+  "bytes": 229167,
   "errors": [],
   "error_count": 0
 }
@@ -163,7 +163,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | MC4 普查 | 另一条 61 因子预筛（C11，仪器混淆，不引用），不是十道闸门矩阵 |
 | PASS（闸门标签） | 通过全部十道闸门的单元；后续检查仍可否决它 |
 | beta / alpha | β 是由共同暴露（如市场或市值）解释的收益；α 是超出该暴露的收益。原始收益为正但 α 不显著的单元不算存活 |
-| 预注册（prespecified） | 在看到任何结果之前就写死在协议里（这里 42 个单元 = 7 个信号 × 6 个期限）；事后挑选的都标为探索性 |
+| 预注册（prespecified） | 在看到任何结果之前就写死在协议里（这里 42 个单元 = 14 个因子 × 3 个持有期）；事后挑选的都标为探索性 |
 | 退市 / 幸存者偏差订正 | 对退出样本的股票（退市）调整收益，避免只统计仍上市的幸存者；协议对收益序列做了这项订正 |
 | 仪器混淆（instrument-confounded） | 结果与测量方式无法分离（可能是仪器/方法而不是因子造成的）；标记出来，不作为证据引用 |
 
@@ -224,7 +224,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.2.1},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
