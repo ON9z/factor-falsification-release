@@ -1,26 +1,26 @@
 # Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive
 
-**English** | [中文](README.zh.md) | [日本語](README.ja.md)
+English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.1-blue)
+![Release](https://img.shields.io/badge/release-v0.2.2-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-**Lifecycle:** research release v0.2.1 (2027-01-01; dates in UTC+8) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+Lifecycle: research release v0.2.2 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
-> **What happens when you actually apply a pre-specified ten-gate standard to a factor library?** Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving **0 of 39 evaluable cells**.
+> What happens when you actually apply a pre-specified ten-gate standard to a factor library? Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving 0 of 39 evaluable cells.
 
 This repository publishes the protocol, the factor definitions, the backtester source, and the aggregate verdicts behind that negative result. Raw A-share data are not included.
 
 ## TL;DR
 
-- **What was tested.** 14 A-share cross-sectional factors × 3 horizons = **42 prespecified cells**. **39 evaluable**; **3 no-sample** (`analyst_rating`, all horizons). Forward-adjusted daily data from 2016 onward; dynamic cost model; train = first 60% / test = last 40%.
-- **What the ten-gate screen says.** 36 FAIL, 3 PASS, 3 no-sample. **Final survivors: 0/39.**
+- **What was tested.** 14 A-share cross-sectional factors × 3 horizons = 42 prespecified cells. 39 evaluable; 3 no-sample (`analyst_rating`, all horizons). Forward-adjusted daily data from 2016 onward; dynamic cost model; train = first 60% / test = last 40%.
+- **What the ten-gate screen says.** 36 FAIL, 3 PASS, 3 no-sample. Final survivors: 0/39.
 - **The three apparent survivors and why they fail the post-protocol checks:**
   - `size` at h=10 and h=20 — passes the gates, but it is a small-cap beta; after delisting/survivorship correction the excess turns negative.
   - `analyst_upside` at h=20 — passes, then fails post-protocol checks on four grounds: an adjustment bug inflated its test t (h20 10.598 → 7.371, 1.44×; even after the fix the cell still passes the gates); concentration in the 2016–2017 small-cap momentum regime; membership vs ranking (full_membership −0.83% vs full_ranking +3.59%); and retail executability (coverage ≈ 27%; top-5 retail-executable variant net t = 0.62).
-- **What this does not show.** That factor investing is impossible or that no cross-sectional signal exists anywhere. This is a protocol-specific negative result on one A-share sample, one factor library, one cost model. It is **not** pooled with the MC4 61-factor sweep (0/61 hard-gate passes, instrument-confounded, not cited) or with PandaAI's six-report, five-factor-pool exploration — different protocols, different counts.
+- **What this does not show.** That factor investing is impossible or that no cross-sectional signal exists anywhere. This is a protocol-specific negative result on one A-share sample, one factor library, one cost model. It is not pooled with the MC4 61-factor sweep (0/61 hard-gate passes, instrument-confounded, not cited) or with PandaAI's six-report, five-factor-pool exploration — different protocols, different counts.
 
 ## The 42-cell matrix at a glance
 
@@ -31,7 +31,7 @@ This repository publishes the protocol, the factor definitions, the backtester s
 | No usable sample (`analyst_rating` h=5, 10, 20) | 3 |
 | Ten-gate screen: PASS | 3 |
 | Ten-gate screen: FAIL | 36 |
-| Survive the post-protocol checks | **0** |
+| Survive the post-protocol checks | 0 |
 
 Source: `data/reverify_factors.json` (one object per cell; 36 `FAIL`, 3 `PASS`, 3 `error: 无样本`).
 
@@ -45,20 +45,20 @@ Source: `data/reverify_factors.json` (one object per cell; 36 `FAIL`, 3 `PASS`, 
 
 Values are from the matrix file `data/reverify_factors.json` (test segment, out-of-sample). For `size`, the delisting/survivorship-negative result is reported in `docs/factor-graveyard.md` and the paper; no separate corrected series is shipped in this repository.
 
-**`analyst_upside`, the closest thing to a survivor — the full collapse record** (`data/combined_rerun_20260904.json`, `data/analyst_upside_*.json`, `docs/factor-graveyard.md`):
+`analyst_upside`, the closest thing to a survivor — the full collapse record (`data/combined_rerun_20260904.json`, `data/analyst_upside_*.json`, `docs/factor-graveyard.md`):
 
-1. **Adjustment bug (inflation, not a rejection check).** h20 test t is 10.598 before the fix and 7.371 after (1.44×); the full-sample t goes 18.629 → 7.083 (2.63×). `docs/ERRATA.md` records this correction: the historical "~2×" wording refers to the test-t ratio. The matrix cell (`data/reverify_factors.json`) stores 7.465 from the matrix rerun; the 7.371 figure is from `data/combined_rerun_20260904.json`. Even after the fix the cell still passes all ten gates — the collapse comes from the checks below.
-2. **Regime concentration.** h20 `by_year_top_excess`: 2016 +12.09% (t 8.91), 2017 +22.86% (t 12.02); 2021 −1.33%, 2022 −1.57%, 2023 −2.92%, 2024 −3.47% (t −7.61), 2025 −0.71%.
-3. **Membership vs ranking.** h20 `full_membership` excess is −0.83% (t −6.02) while `full_ranking` is +3.59% (t 16.90): the signal lives in the ranking extreme, not in "stocks analysts like".
-4. **Retail not executable.** Coverage is 0.2685 (≈ 27%); the top-5 retail-executable variant has net excess +0.14% with net t = 0.62 (n = 1029). Other portfolio cuts are shown in `data/analyst_upside_retail_executable.json`.
+1. Adjustment bug (inflation, not a rejection check). h20 test t is 10.598 before the fix and 7.371 after (1.44×); the full-sample t goes 18.629 → 7.083 (2.63×). `docs/ERRATA.md` records this correction: the historical "~2×" wording refers to the test-t ratio. The matrix cell (`data/reverify_factors.json`) stores 7.465 from the matrix rerun; the 7.371 figure is from `data/combined_rerun_20260904.json`. Even after the fix the cell still passes all ten gates — the collapse comes from the checks below.
+2. Regime concentration. h20 `by_year_top_excess`: 2016 +12.09% (t 8.91), 2017 +22.86% (t 12.02); 2021 −1.33%, 2022 −1.57%, 2023 −2.92%, 2024 −3.47% (t −7.61), 2025 −0.71%.
+3. Membership vs ranking. h20 `full_membership` excess is −0.83% (t −6.02) while `full_ranking` is +3.59% (t 16.90): the signal lives in the ranking extreme, not in "stocks analysts like".
+4. Retail not executable. Coverage is 0.2685 (≈ 27%); the top-5 retail-executable variant has net excess +0.14% with net t = 0.62 (n = 1029). Other portfolio cuts are shown in `data/analyst_upside_retail_executable.json`.
 
 ### Deflated Sharpe Ratio and the meaning of T = 111
 
-Gate 7 uses the Deflated Sharpe Ratio (Bailey & López de Prado) with `DSR ≥ 0.95`, where `T` is the **cumulative** candidate-search count persisted across sessions — not the 42 cells. The gate labels record `T = 111` in 34 of the 36 FAIL cells; `T` counts cumulative candidate searches, and it is only as complete as the trial log. 2 FAIL cells (`size` h=5, `analyst_upside` h=10) failed other gates and passed this one.
+Gate 7 uses the Deflated Sharpe Ratio (Bailey & López de Prado) with `DSR ≥ 0.95`, where `T` is the cumulative candidate-search count persisted across sessions — not the 42 cells. The gate labels record `T = 111` in 34 of the 36 FAIL cells; `T` counts cumulative candidate searches, and it is only as complete as the trial log. 2 FAIL cells (`size` h=5, `analyst_upside` h=10) failed other gates and passed this one.
 
 ## The ten gates
 
-A cell passes only if **all** applicable gates pass; any failure gives FAIL. Coding: `scripts/factor_backtester.py` (`_verdict`); narrative: `docs/validation-standard.md`.
+A cell passes only if all applicable gates pass; any failure gives FAIL. Coding: `scripts/factor_backtester.py` (`_verdict`); narrative: `docs/validation-standard.md`.
 
 | # | Gate | Pass criterion | Guards against |
 |---|---|---|---|
@@ -73,7 +73,7 @@ A cell passes only if **all** applicable gates pass; any failure gives FAIL. Cod
 | 9 | Missing-mechanism audit | no systematic size/industry/ST bias in the covered subset | covered subset being "another factor" |
 | 10 | Data contract | point-in-time universe, sane prices, finite factor; any violation = data bug | dirty data as signal |
 
-**Dynamic friction model** (`scripts/factor_backtester.py`): `cost = BASE_COST + ILLIQ_COST × median_amount_day / amount_i`, capped at `COST_CAP`, with `BASE_COST = 0.001`, `ILLIQ_COST = 0.001`, `COST_CAP = 0.0075` (Amihud-style illiquidity cost). An earlier arithmetic error in these constants was fixed on 2026-09-05; after the rerun, `size` is net-positive at h=10 and h=20 (negative at h=5).
+Dynamic friction model (`scripts/factor_backtester.py`): `cost = BASE_COST + ILLIQ_COST × median_amount_day / amount_i`, capped at `COST_CAP`, with `BASE_COST = 0.001`, `ILLIQ_COST = 0.001`, `COST_CAP = 0.0075` (Amihud-style illiquidity cost). An earlier arithmetic error in these constants was fixed on 2026-09-05; after the rerun, `size` is net-positive at h=10 and h=20 (negative at h=5).
 
 ## Data and execution conventions
 
@@ -115,13 +115,13 @@ Expected output:
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 229167,
+  "bytes": 228790,
   "errors": [],
   "error_count": 0
 }
 ```
 
-What it checks: every file against `MANIFEST.json` (SHA-256), forbidden path fragments and file types, and credential/PII text patterns. What it does **not** do: it does not recompute factor statistics, gate verdicts, or backtests. A passing check means the package is intact, not that the science has been independently replicated.
+What it checks: every file against `MANIFEST.json` (SHA-256), forbidden path fragments and file types, and credential/PII text patterns. What it does not do: it does not recompute factor statistics, gate verdicts, or backtests. A passing check means the package is intact, not that the science has been independently replicated.
 
 To recompute the 36 / 3 / 3 split from the verdict file:
 
@@ -139,7 +139,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | Read the collapse record of the three PASS cells | Re-run the DSR or trial-log accounting beyond the shipped aggregate fields |
 | Run `verify.py` to confirm package integrity | Treat `verify.py` passing as an independent replication |
 
-## Scope and non-claims
+## Scope and limitations
 
 - **A protocol-specific negative result on one sample.** A-share data from 2016 onward (note: per `scripts/factor_library.py`, some inputs start later — fundamentals 2016-04-30; money-flow fields 2024-01-02; some valuation fields 2025-08-01), 14 factors, one cost model, one train/test split. It does not prove that no cross-sectional signal exists or that factor investing is impossible.
 - **Thresholds are protocol choices.** 0.75 sub-period consistency, 20% coverage, DSR 0.95, |t| ≥ 2 are declared choices, not universal constants.
@@ -224,7 +224,7 @@ A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44�
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.2.2},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -236,7 +236,7 @@ The manuscript is titled *No Survivors in 42 Prespecified Factor Cells: Protocol
 
 Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
 
-GitHub's sidebar shows **Other** for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
+GitHub's sidebar shows Other for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
 
 ## Related releases
 
@@ -246,7 +246,7 @@ These four repositories are independent releases from one research programme. Co
 |---|---|---|
 | [FinAgent](https://github.com/ON9z/finagent-paper-release) | Paper-trading research prototype for Chinese markets + 28-claim ledger | LLM agents & evaluation governance |
 | [RAG Evaluation](https://github.com/ON9z/rag-evaluation-release) | Coverage is not answer correctness: a small RAG evaluation | LLM evaluation & measurement |
-| **Factor Falsification** (this repo) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
+| Factor Falsification (this repo) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
 
 The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).

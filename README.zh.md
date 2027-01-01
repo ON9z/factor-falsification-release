@@ -1,26 +1,26 @@
 # 因子证伪：42 个预设单元，3 个初判通过，最终 0 个存活
 
-[English](README.md) | **中文** | [日本語](README.ja.md)
+[English](README.md) | 中文 | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#许可)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.1-blue)
+![Release](https://img.shields.io/badge/release-v0.2.2-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-**生命周期：** 研究发布 v0.2.1（2027-01-01；日期口径 UTC+8）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+生命周期： 研究发布 v0.2.2（2027-01-01；日期口径 UTC+8）。已冻结，仅接受勘误。作者： Jiadong Lin（林嘉栋），独立研究者；勘误请走 GitHub issues。
 
-> **认真执行一套预先定好的十道闸门，会发生什么？** 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 **0 个**。
+> 认真执行一套预先定好的十道闸门，会发生什么？ 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 0 个。
 
 这个仓库公开这次负结果背后的协议、因子定义、回测器源码和聚合判决。原始 A 股数据不在其中。
 
 ## 先看结论
 
-- **测了什么。** 14 个 A 股横截面因子 × 3 个持有期 = **42 个预设单元**。**39 个可评**；**3 个无样本**（`analyst_rating` 三个持有期）。2016 年起的（前复权）日线数据；动态成本模型；训练段为前 60%，测试段为后 40%。
-- **十道闸门的判决。** FAIL 36、PASS 3、无样本 3。**最终存活：0/39。**
+- **测了什么。** 14 个 A 股横截面因子 × 3 个持有期 = 42 个预设单元。39 个可评；3 个无样本（`analyst_rating` 三个持有期）。2016 年起的（前复权）日线数据；动态成本模型；训练段为前 60%，测试段为后 40%。
+- **十道闸门的判决。** FAIL 36、PASS 3、无样本 3。最终存活：0/39。
 - **三个看似存活的单元，以及它们为什么在后续检查中落败：**
   - `size`（h=10、h=20）——通过闸门，但它是小市值 β；加入退市/幸存者偏差修正后，超额转负。
   - `analyst_upside`（h=20）——通过闸门，随后在后续检查中因四件事不算数：复权口径 bug 抬高了 test t（h20 10.598 → 7.371，1.44 倍；修复后该单元仍通过十道闸门）；超额集中在 2016–2017 小市值动量期；成分口径与排序口径背离（full_membership −0.83% 对 full_ranking +3.59%）；散户不可执行（覆盖约 27%；top-5 散户可执行组合的净 t = 0.62）。
-- **它不能说明什么。** 不能说明因子投资不可能，也不能说明任何地方都没有横截面信号。这是特定样本、特定因子库、特定成本模型、特定协议下的负结果；**不**与 MC4 的 61 因子普查（硬性闸门 0/61 通过，仪器混淆，不引用）或 PandaAI 的六份报告、五因子池探索合并——协议不同，计数不同。
+- **它不能说明什么。** 不能说明因子投资不可能，也不能说明任何地方都没有横截面信号。这是特定样本、特定因子库、特定成本模型、特定协议下的负结果；不与 MC4 的 61 因子普查（硬性闸门 0/61 通过，仪器混淆，不引用）或 PandaAI 的六份报告、五因子池探索合并——协议不同，计数不同。
 
 ## 42 个单元的矩阵全貌
 
@@ -31,7 +31,7 @@
 | 无可用样本（`analyst_rating` h=5、10、20） | 3 |
 | 十道闸门初判：PASS | 3 |
 | 十道闸门初判：FAIL | 36 |
-| 通过后续检查并存活 | **0** |
+| 通过后续检查并存活 | 0 |
 
 来源：`data/reverify_factors.json`（每个单元一条记录；36 个 `FAIL`、3 个 `PASS`、3 个 `error: 无样本`）。
 
@@ -45,16 +45,16 @@
 
 表中数值取自矩阵文件 `data/reverify_factors.json`（test 段，样本外）。`size` 的“退市/幸存者修正后转负”写在 `docs/factor-graveyard.md` 与论文里；本仓库没有单独发布修正后的序列。
 
-**最接近“活下来”的 `analyst_upside`：完整落败记录**（`data/combined_rerun_20260904.json`、`data/analyst_upside_*.json`、`docs/factor-graveyard.md`）：
+最接近“活下来”的 `analyst_upside`：完整落败记录（`data/combined_rerun_20260904.json`、`data/analyst_upside_*.json`、`docs/factor-graveyard.md`）：
 
-1. **复权口径 bug（是虚高，不是否决项）。** h20 的 test t 修复前 10.598、修复后 7.371（1.44 倍）；full-sample t 从 18.629 → 7.083（2.63 倍）。`docs/ERRATA.md` 记录了这处订正：历史文档里的“约 2 倍”说的是 test t 的比值。矩阵文件 `data/reverify_factors.json` 的单元记录 7.465（矩阵重跑口径），7.371 来自 `data/combined_rerun_20260904.json`。修复后该单元仍通过全部十道闸门——它的落败来自下面几项检查。
-2. **时期集中。** h20 的 `by_year_top_excess`：2016 年 +12.09%（t 8.91）、2017 年 +22.86%（t 12.02）；2021 年 −1.33%、2022 年 −1.57%、2023 年 −2.92%、2024 年 −3.47%（t −7.61）、2025 年 −0.71%。
-3. **成员口径 vs 排序口径。** h20 的 `full_membership` 超额是 −0.83%（t −6.02），而 `full_ranking` 是 +3.59%（t 16.90）：信号来自排序的极值端，而不是“分析师看好的股票真的涨”。
-4. **散户不可执行。** 覆盖率 0.2685（约 27%）；top-5 散户可执行变体的净超额 +0.14%、净 t = 0.62（n = 1029）。其他组合构造方式见 `data/analyst_upside_retail_executable.json`。
+1. 复权口径 bug（是虚高，不是否决项）。 h20 的 test t 修复前 10.598、修复后 7.371（1.44 倍）；full-sample t 从 18.629 → 7.083（2.63 倍）。`docs/ERRATA.md` 记录了这处订正：历史文档里的“约 2 倍”说的是 test t 的比值。矩阵文件 `data/reverify_factors.json` 的单元记录 7.465（矩阵重跑口径），7.371 来自 `data/combined_rerun_20260904.json`。修复后该单元仍通过全部十道闸门——它的落败来自下面几项检查。
+2. 时期集中。 h20 的 `by_year_top_excess`：2016 年 +12.09%（t 8.91）、2017 年 +22.86%（t 12.02）；2021 年 −1.33%、2022 年 −1.57%、2023 年 −2.92%、2024 年 −3.47%（t −7.61）、2025 年 −0.71%。
+3. 成员口径 vs 排序口径。 h20 的 `full_membership` 超额是 −0.83%（t −6.02），而 `full_ranking` 是 +3.59%（t 16.90）：信号来自排序的极值端，而不是“分析师看好的股票真的涨”。
+4. 散户不可执行。 覆盖率 0.2685（约 27%）；top-5 散户可执行变体的净超额 +0.14%、净 t = 0.62（n = 1029）。其他组合构造方式见 `data/analyst_upside_retail_executable.json`。
 
 ### Deflated Sharpe Ratio 与 T = 111 的含义
 
-第 7 道闸门用 Deflated Sharpe Ratio（Bailey & López de Prado），要求 `DSR ≥ 0.95`，其中 `T` 是**跨会话累计**的候选搜索次数——不是 42 个单元。失败标签中有 34 个（36 个 FAIL 里）记录 `T = 111`；它统计的是累计候选搜索次数，而且只有试验日志完整时才可靠。另有 2 个 FAIL 单元（`size` h=5、`analyst_upside` h=10）挂在别的闸门上，这一门是过的。
+第 7 道闸门用 Deflated Sharpe Ratio（Bailey & López de Prado），要求 `DSR ≥ 0.95`，其中 `T` 是跨会话累计的候选搜索次数——不是 42 个单元。失败标签中有 34 个（36 个 FAIL 里）记录 `T = 111`；它统计的是累计候选搜索次数，而且只有试验日志完整时才可靠。另有 2 个 FAIL 单元（`size` h=5、`analyst_upside` h=10）挂在别的闸门上，这一门是过的。
 
 ## 十道闸门
 
@@ -73,12 +73,12 @@
 | 9 | 缺失机制审计 | 覆盖子集无市值/行业/ST 系统性偏倚 | 覆盖子集其实是“另一个因子” |
 | 10 | 数据契约 | 时点宇宙、价格健全、因子有限；任一违反 = 数据 bug | 脏数据当信号 |
 
-**动态摩擦模型**（`scripts/factor_backtester.py`）：`cost = BASE_COST + ILLIQ_COST × median_amount_day / amount_i`，封顶 `COST_CAP`；`BASE_COST = 0.001`、`ILLIQ_COST = 0.001`、`COST_CAP = 0.0075`（Amihud 式非流动性成本）。这组常量之前的算术错误在 2026-09-05 修正并重跑；重跑后 `size` 在 h=10 和 h=20 净正（h=5 为负）。
+动态摩擦模型（`scripts/factor_backtester.py`）：`cost = BASE_COST + ILLIQ_COST × median_amount_day / amount_i`，封顶 `COST_CAP`；`BASE_COST = 0.001`、`ILLIQ_COST = 0.001`、`COST_CAP = 0.0075`（Amihud 式非流动性成本）。这组常量之前的算术错误在 2026-09-05 修正并重跑；重跑后 `size` 在 h=10 和 h=20 净正（h=5 为负）。
 
 ## 数据与执行口径
 
 - **信号与成交：** 信号日在 `t` 日收盘，入场在下一交易日开盘 `open[t+1]`，出场在 `close[t+h]`；`fwd_ret = close[t+h] / open[t+1] − 1`。
-- **基准：** 当日可交易全市场的**等权**均值（不是市值加权指数）。
+- **基准：** 当日可交易全市场的等权均值（不是市值加权指数）。
 - **时点宇宙：** 只算当时可交易的 A 股（剔除 ETF/基金）；退市股票按 `delist_date` 剔除。
 - **可执行性：** 入场日一字/封死涨停买不进，该样本剔除；出场日跌停卖不出，顺延到首个可卖日收盘。
 - **日历与泄露：** 前向收益按全局交易日历对齐；因子只用过去数据（rolling/shift 因果）；横截面排名只在当日内部做。
@@ -115,13 +115,13 @@ python -X utf8 verify.py
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 229167,
+  "bytes": 228790,
   "errors": [],
   "error_count": 0
 }
 ```
 
-它检查什么：逐文件对照 `MANIFEST.json`（SHA-256）、禁止的路径片段与文件类型、凭据与 PII 文本模式。它**不**做什么：不重算因子统计、不重跑闸门判决或回测。检查通过只表示包完整，不代表科学结论被独立复现。
+它检查什么：逐文件对照 `MANIFEST.json`（SHA-256）、禁止的路径片段与文件类型、凭据与 PII 文本模式。它不做什么：不重算因子统计、不重跑闸门判决或回测。检查通过只表示包完整，不代表科学结论被独立复现。
 
 想从判决文件复算 36 / 3 / 3 的分布：
 
@@ -139,7 +139,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | 阅读三个 PASS 单元的落败记录 | 在仓库现有聚合字段之外重跑 DSR 或试验计数 |
 | 运行 `verify.py` 确认包完整性 | 把 `verify.py` 通过当作独立复现 |
 
-## 范围与非主张
+## 范围与局限
 
 - **特定样本、特定协议下的负结果。** 2016 年起的 A 股数据（注意：按 `scripts/factor_library.py`，部分输入起始更晚——基本面 2016-04-30；资金流字段 2024-01-02；部分估值字段 2025-08-01）、14 个因子、一个成本模型、一次训练/测试切分。它不能证明“横截面信号不存在”，也不能证明“因子投资不可能”。
 - **阈值是协议选择。** 0.75 的子区间一致性、20% 覆盖率、DSR 0.95、|t| ≥ 2 都是事先声明的约定，不是普适常数。
@@ -224,7 +224,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.1},
+  version = {0.2.2},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -236,7 +236,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 
 代码采用 MIT License；文档采用 CC BY 4.0。详见 `LICENSE`。
 
-GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
+GitHub 侧栏把这个仓库的许可证显示为 Other，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
 
 ## 相关发布
 
@@ -246,7 +246,7 @@ GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许
 |---|---|---|
 | [FinAgent](https://github.com/ON9z/finagent-paper-release) | 中国金融市场的纸面交易研究原型 + 28 条主张台账 | LLM 智能体与评测治理 |
 | [RAG 评测](https://github.com/ON9z/rag-evaluation-release) | 检索覆盖不等于答案正确：一次小型 RAG 评测 | LLM 评测与测量 |
-| **Factor Falsification**（本仓库） | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
+| Factor Falsification（本仓库） | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
 
 `-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。
