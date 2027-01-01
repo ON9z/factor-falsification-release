@@ -4,14 +4,16 @@ English | [中文](README.zh.md) | [日本語](README.ja.md)
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#license)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.2-blue)
+![Release](https://img.shields.io/badge/release-v0.2.3-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-Lifecycle: research release v0.2.2 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
+Lifecycle: research release v0.2.3 (2027-01-01; dates in UTC+8). Frozen, errata only. Author: Jiadong Lin (林嘉栋), independent researcher; please use GitHub issues for corrections.
 
 > What happens when you actually apply a pre-specified ten-gate standard to a factor library? Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving 0 of 39 evaluable cells.
 
 This repository publishes the protocol, the factor definitions, the backtester source, and the aggregate verdicts behind that negative result. Raw A-share data are not included.
+
+Who this is for: researchers and practitioners who want a worked record of pre-specified factor validation; 0 survivors is the intended result of a falsification protocol, and the value is the protocol and the audit trail. Not a source of tradable signals.
 
 ## TL;DR
 
@@ -114,8 +116,8 @@ Expected output:
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 27,
-  "bytes": 228790,
+  "files": 29,
+  "bytes": 248154,
   "errors": [],
   "error_count": 0
 }
@@ -224,7 +226,7 @@ A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44�
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.2},
+  version = {0.2.3},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -234,9 +236,7 @@ The manuscript is titled *No Survivors in 42 Prespecified Factor Cells: Protocol
 
 ## License
 
-Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
-
-GitHub's sidebar shows Other for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
+Code is released under the MIT License (`LICENSE`); documentation is released under CC BY 4.0 (`LICENSE-CC-BY-4.0`). Scope, exclusions and disclaimers are in `LICENSING.md`. GitHub detects the root `LICENSE` as MIT.
 
 ## Related releases
 

@@ -4,14 +4,16 @@
 
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY%204.0-blue)](#ライセンス)
 [![Verify](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml/badge.svg)](https://github.com/ON9z/factor-falsification-release/actions/workflows/verify.yml)
-![Release](https://img.shields.io/badge/release-v0.2.2-blue)
+![Release](https://img.shields.io/badge/release-v0.2.3-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
-ライフサイクル： 研究リリース v0.2.2（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
+ライフサイクル： 研究リリース v0.2.3（2027-01-01、日付は UTC+8）。状態：凍結済み（正誤表のみ）。著者： Jiadong Lin（林嘉栋）、独立研究者。ご指摘は GitHub issues へ。
 
 > あらかじめ決めた 10 ゲートの基準を実際に適用すると、何が起きるか。 A 株のクロスセクションファクター 14 個を 3 つの保有期間（5・10・20 営業日）で検証すると、事前指定の「ファクター×期間」セルは 42 個になります。評価可能なのは 39 セル。そのうち 3 セルが 10 ゲートを初回通過しますが、その後の検査ですべて落ち、評価可能 39 セルの最終生存は 0 です。
 
 このリポジトリは、その負の結果を支えるプロトコル、ファクター定義、バックテスターのソース、集計判定を公開しています。生の A 株データは含まれません。
+
+対象読者：事前指定したファクター検証の実施記録を読みたい研究者・実務者。反証プロトコルでは生存 0 が想定された結果であり、価値はプロトコルと監査記録にあります。売買シグナルの供給源ではありません。
 
 ## 要点
 
@@ -114,8 +116,8 @@ python -X utf8 verify.py
 {
   "ok": true,
   "package": "factor-falsification",
-  "files": 27,
-  "bytes": 228790,
+  "files": 29,
+  "bytes": 248154,
   "errors": [],
   "error_count": 0
 }
@@ -224,7 +226,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
   author  = {Lin, Jiadong},
   title   = {Factor Falsification: 42 Prespecified Cells, Three Apparent Survivors, Zero That Survive},
   year    = {2026},
-  version = {0.2.2},
+  version = {0.2.3},
   url     = {https://github.com/ON9z/factor-falsification-release},
   note    = {Protocol-specific negative result; raw A-share data excluded}
 }
@@ -234,9 +236,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 
 ## ライセンス
 
-コードは MIT License、文書は CC BY 4.0 です。詳細は `LICENSE` を参照してください。
-
-GitHub のサイドバーでライセンスが Other と表示されるのは、コード MIT・文書 CC BY 4.0 の二重ライセンスで、単一ライセンス検出器がこの組み合わせを分類できないためです。
+コードは MIT License（`LICENSE`）、文書は CC BY 4.0（`LICENSE-CC-BY-4.0`）です。適用範囲・除外物・免責事項は `LICENSING.md` を参照。GitHub はルートの `LICENSE` を MIT として認識します。
 
 ## 関連リリース
 
