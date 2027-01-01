@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
+**Lifecycle:** research release v0.2.0 (2026-12-31) — frozen; no further updates are planned except errata. **Author:** Jiadong Lin (林嘉栋), independent researcher — please use GitHub issues for corrections.
+
 > **What happens when you actually apply a pre-specified ten-gate standard to a factor library?** Fourteen A-share cross-sectional factors are tested at three holding horizons (5, 10, and 20 trading days): 42 prespecified factor–horizon cells. Thirty-nine cells have usable samples. Three pass the ten-gate screen. Then each of those three collapses under post-protocol checks — leaving **0 of 39 evaluable cells**.
 
 This repository publishes the protocol, the factor definitions, the backtester source, and the aggregate verdicts behind that negative result. Raw A-share data are not included.
@@ -113,7 +115,7 @@ Expected output:
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 223215,
+  "bytes": 229050,
   "errors": [],
   "error_count": 0
 }
@@ -160,6 +162,10 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | PIT universe | Point-in-time tradable universe with delisted names removed |
 | MC4 sweep | A separate 61-factor pre-screen (C11, instrument-confounded, not cited); not the ten-gate matrix |
 | PASS (gate label) | A cell that passed all ten gates; post-protocol checks can still reject it |
+| beta / alpha | Beta is return explained by a common exposure (e.g. market or size); alpha is return beyond that exposure. A cell with positive raw return but no significant alpha is not a survivor |
+| Prespecified | Fixed in the protocol before any result was seen (here: 42 cells = 7 signals × 6 horizons); anything chosen after looking is labelled exploratory |
+| Delisting / survivorship correction | Adjusting returns for stocks that leave the sample (delisting) so that only currently listed survivors are not counted; the protocol applies it to the return series |
+| Instrument-confounded | A result that cannot be separated from how it was measured (the instrument/method, not the factor, may explain it); flagged and not cited as evidence |
 
 ## FAQ
 
@@ -208,7 +214,7 @@ No. They are different protocols, different samples, and different denominators 
 <details>
 <summary><b>What is the ~2× wording in the graveyard file?</b></summary>
 
-A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44× (10.598 → 7.371); the ~2.6× ratio is the full-sample t (18.629 → 7.083). The historical text is left unchanged; use the ERRATA values.
+A historical phrase. `docs/ERRATA.md` corrects it: the h20 test-t ratio is 1.44× (10.598 → 7.371); the ~2.6× ratio is the full-sample t (18.629 → 7.083). The historical text is left unchanged; use the ERRATA values. The older 2026-09-05 snapshot where that wording appears is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification).
 </details>
 
 ## Citation
@@ -230,6 +236,8 @@ The manuscript is titled *No Survivors in 42 Prespecified Factor Cells: Protocol
 
 Code is released under the MIT License; documentation is released under CC BY 4.0. See `LICENSE`.
 
+GitHub's sidebar shows **Other** for this repository because it is a dual license: MIT for code, CC BY 4.0 for documentation (single-license detectors cannot classify the combination).
+
 ## Related releases
 
 These four repositories are independent releases from one research programme. Counts are not pooled across them.
@@ -240,3 +248,5 @@ These four repositories are independent releases from one research programme. Co
 | [RAG Evaluation](https://github.com/ON9z/rag-evaluation-release) | Coverage is not answer correctness: a small RAG evaluation | LLM evaluation & measurement |
 | **Factor Falsification** (this repo) | Ten-gate validation of 42 prespecified A-share factor cells: 0 survivors | Factor research |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI factor-mining exploration: five-factor pool, no alpha claim | Factor research |
+
+The `-release` suffix marks sanitized, versioned public releases of this research programme. An earlier 2026-09-05 snapshot of Factor Falsification is archived at [the legacy snapshot repository](https://github.com/ON9z/factor-falsification) and is superseded by the `-release` repository. Other work by the same author: [agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) — failure modes and engineering guidelines for long-horizon AI agent collaboration (active).

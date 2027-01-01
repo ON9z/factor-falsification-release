@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
+**ライフサイクル：** 研究リリース v0.2.0（2026-12-31）—— 凍結済み。正誤表（errata）以外の更新は予定していません。**著者：** Jiadong Lin（林嘉栋）、独立研究者 —— ご指摘は GitHub issues へ。
+
 > **あらかじめ決めた 10 ゲートの基準を実際に適用すると、何が起きるか。** A 株のクロスセクションファクター 14 個を 3 つの保有期間（5・10・20 営業日）で検証すると、事前指定の「ファクター×期間」セルは 42 個になります。評価可能なのは 39 セル。そのうち 3 セルが 10 ゲートを初回通過しますが、その後の検査ですべて落ち、評価可能 39 セルの最終生存は **0** です。
 
 このリポジトリは、その負の結果を支えるプロトコル、ファクター定義、バックテスターのソース、集計判定を公開しています。生の A 株データは含まれません。
@@ -113,7 +115,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 223215,
+  "bytes": 229050,
   "errors": [],
   "error_count": 0
 }
@@ -160,6 +162,10 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | 時点ユニバース（PIT） | 当時取引可能で上場廃止済みを除いたユニバース |
 | MC4 調査 | 別系統の 61 ファクター予備スクリーニング（C11、測定系交絡、不引用）。10 ゲート行列ではない |
 | PASS（ゲートラベル） | 10 ゲートすべてを通過したセル。その後の検査でなお却下され得る |
+| beta / alpha | β は共通のエクスポージャー（市場や size など）で説明されるリターン、α はそれを超えるリターン。生のリターンが正でも α が有意でないセルは生存とみなさない |
+| 事前登録（prespecified） | 結果を見る前にプロトコルで固定したもの（ここでは 42 セル = 7 シグナル × 6 期間）。後から選んだものは探索的と明記 |
+| 上場廃止 / 生存者バイアス補正 | サンプルから外れる銘柄（上場廃止）のリターンを調整し、現在上場している生存者のみを数えないようにする。プロトコルはリターン系列にこの補正を適用 |
+| 測定系交絡（instrument-confounded） | 結果が測定方法と切り離せない（ファクターではなく測定系・手法による可能性がある）もの。印を付けて証拠として引用しない |
 
 ## よくある質問
 
@@ -208,7 +214,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 <details>
 <summary><b>factor-graveyard の「約 2 倍」はどう読めばいい？</b></summary>
 
-過去の表現です。`docs/ERRATA.md` が訂正しています：h20 test t の比は 1.44 倍（10.598 → 7.371）、約 2.6 倍は full-sample t（18.629 → 7.083）。歴史的な文章はそのまま残しているので、引用には ERRATA の値を使ってください。
+過去の表現です。`docs/ERRATA.md` が訂正しています：h20 test t の比は 1.44 倍（10.598 → 7.371）、約 2.6 倍は full-sample t（18.629 → 7.083）。歴史的な文章はそのまま残しているので、引用には ERRATA の値を使ってください。この歴史的表現を含む 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブされています。
 </details>
 
 ## 引用
@@ -230,6 +236,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 
 コードは MIT License、文書は CC BY 4.0 です。詳細は `LICENSE` を参照してください。
 
+GitHub のサイドバーでライセンスが **Other** と表示されるのは、コード MIT・文書 CC BY 4.0 の二重ライセンスで、単一ライセンス検出器がこの組み合わせを分類できないためです。
+
 ## 関連リリース
 
 この 4 つのリポジトリは 1 つの研究プログラムからの独立したリリースです。数値はリポジトリ間で合算しません。
@@ -240,3 +248,5 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | [RAG 評価](https://github.com/ON9z/rag-evaluation-release) | 検索カバレッジは回答の正しさではない：小規模 RAG 評価 | LLM 評価と測定 |
 | **Factor Falsification**（本リポジトリ） | A 株ファクター 42 事前指定セルの 10 ゲート検証：生存 0 | ファクター研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI ファクター探索：5 ファクターのプール、alpha は主張しない | ファクター研究 |
+
+`-release` はこの研究プログラムの除染済み・バージョン付き公開リリースを表します。Factor Falsification の 2026-09-05 の旧スナップショットは[旧スナップショットリポジトリ](https://github.com/ON9z/factor-falsification)にアーカイブ済みで、`-release` リポジトリに置き換えられています。同著者の別プロジェクト：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 長期的な AI エージェント協働の失敗モードとエンジニアリングガイドライン（アクティブ）。

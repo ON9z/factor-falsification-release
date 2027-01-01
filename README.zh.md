@@ -7,6 +7,8 @@
 ![Release](https://img.shields.io/badge/release-v0.2.0-blue)
 ![Status](https://img.shields.io/badge/status-protocol--specific%20negative%20result-orange)
 
+**生命周期：** 研究发布 v0.2.0（2026-12-31）—— 已冻结；除勘误外不再计划更新。**作者：** Jiadong Lin（林嘉栋），独立研究者 —— 勘误请走 GitHub issues。
+
 > **认真执行一套预先定好的十道闸门，会发生什么？** 14 个 A 股横截面因子 × 3 个持有期（5、10、20 个交易日）= 42 个预设的“因子–持有期”单元。其中 39 个有可用样本，3 个初判通过十道闸门；随后这 3 个在后续检查中全部落败——可评的 39 个单元里最终存活 **0 个**。
 
 这个仓库公开这次负结果背后的协议、因子定义、回测器源码和聚合判决。原始 A 股数据不在其中。
@@ -113,7 +115,7 @@ python -X utf8 verify.py
   "ok": true,
   "package": "factor-falsification",
   "files": 27,
-  "bytes": 223215,
+  "bytes": 229050,
   "errors": [],
   "error_count": 0
 }
@@ -160,6 +162,10 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | 时点宇宙（PIT） | 当时可交易、已剔除退市股票的股票池 |
 | MC4 普查 | 另一条 61 因子预筛（C11，仪器混淆，不引用），不是十道闸门矩阵 |
 | PASS（闸门标签） | 通过全部十道闸门的单元；后续检查仍可否决它 |
+| beta / alpha | β 是由共同暴露（如市场或市值）解释的收益；α 是超出该暴露的收益。原始收益为正但 α 不显著的单元不算存活 |
+| 预注册（prespecified） | 在看到任何结果之前就写死在协议里（这里 42 个单元 = 7 个信号 × 6 个期限）；事后挑选的都标为探索性 |
+| 退市 / 幸存者偏差订正 | 对退出样本的股票（退市）调整收益，避免只统计仍上市的幸存者；协议对收益序列做了这项订正 |
+| 仪器混淆（instrument-confounded） | 结果与测量方式无法分离（可能是仪器/方法而不是因子造成的）；标记出来，不作为证据引用 |
 
 ## 常见问题
 
@@ -208,7 +214,7 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 <details>
 <summary><b>factor-graveyard 里的“约 2 倍”怎么理解？</b></summary>
 
-那是历史写法。`docs/ERRATA.md` 已订正：h20 test t 之比是 1.44 倍（10.598 → 7.371）；约 2.6 倍是 full-sample t（18.629 → 7.083）。历史文本保留不改，引用时用 ERRATA 里的数值。
+那是历史写法。`docs/ERRATA.md` 已订正：h20 test t 之比是 1.44 倍（10.598 → 7.371）；约 2.6 倍是 full-sample t（18.629 → 7.083）。历史文本保留不改，引用时用 ERRATA 里的数值。出现该历史措辞的 2026-09-05 旧快照归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)。
 </details>
 
 ## 引用
@@ -230,6 +236,8 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 
 代码采用 MIT License；文档采用 CC BY 4.0。详见 `LICENSE`。
 
+GitHub 侧栏把这个仓库的许可证显示为 **Other**，因为它是双许可：代码 MIT、文档 CC BY 4.0（单一许可证检测器无法归类这个组合）。
+
 ## 相关发布
 
 这四个仓库是同一个研究计划的独立发布；数字不能跨仓库合并。
@@ -240,3 +248,5 @@ python -X utf8 -c "import json; from collections import Counter; d=json.load(ope
 | [RAG 评测](https://github.com/ON9z/rag-evaluation-release) | 检索覆盖不等于答案正确：一次小型 RAG 评测 | LLM 评测与测量 |
 | **Factor Falsification**（本仓库） | 42 个预设 A 股因子单元的十道闸门验证：0 个存活 | 因子研究 |
 | [PandaAI Mining](https://github.com/ON9z/pandaai-mining-release) | PandaAI 因子挖掘探索：五因子池，不声称 alpha | 因子研究 |
+
+`-release` 后缀表示本研究计划的脱敏、带版本的公开发布。Factor Falsification 的更早快照（2026-09-05）已归档于[遗留快照仓库](https://github.com/ON9z/factor-falsification)，已被 `-release` 仓库取代。同一作者的其他工作：[agent-lessons](https://github.com/ON9z/hoh-lun-ong-gow) —— 长程 AI Agent 协作的失效模式与工程准则（活跃维护）。
